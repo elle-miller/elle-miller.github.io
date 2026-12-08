@@ -19,11 +19,11 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 ---
 
-Hi there! I’m Elle, a PhD student at the **University of Edinburgh**. My goal is to develop intelligent robots that **empower people** and solve complex real-world problems.
+Hi there! I’m Elle, a PhD student at the **University of Edinburgh** currently interning with the Isaac Lab team at **NVIDIA**. My goal is to develop intelligent robots that empower people and solve complex real-world problems.
 
-My research lies at the intersection of **reinforcement learning** and robotic control, with a focus on **contact-rich manipulation**. My work leverages **tactile sensing** and **self-supervision** to help agents derive richer latent representations of their physical world. Currently, I am looking into longstanding challenges of RL for whole-body humanoid manipulation. 
+My research lies at the intersection of reinforcement learning and robotic control, with a focus on contact-rich manipulation, tactile sensing, and representation learning. Currently, I am looking into longstanding challenges of RL for whole-body humanoid manipulation.
 
-I am fortunate to be supervised by a great interdisciplinary team: [Sethu Vijayakumar](https://web.inf.ed.ac.uk/slmc) (UoE), [Oisin Mac Aodha](https://homepages.inf.ed.ac.uk/omacaod/) (UoE),  [Rika Antonova](https://contactrika.github.io/) (University of Cambridge), and [David Abel](https://david-abel.github.io/) (UoE, DeepMind).
+I am fortunate to be supervised by a great interdisciplinary team: [Sethu Vijayakumar](https://web.inf.ed.ac.uk/slmc) (UoE), [Oisin Mac Aodha](https://homepages.inf.ed.ac.uk/omacaod/) (UoE), and [Rika Antonova](https://contactrika.github.io/) (University of Cambridge).
 
 Before my doctorate, I researched robotic autonomy at **NASA Jet Propulsion Laboratory (JPL)** and assistive grasping at the **DLR Institute for Mechatronics and Robotics**. I also helped create [EVA](https://youtu.be/nMkcBbofDY0), a novel mobile humanoid. My journey began at the **University of Sydney**, where I graduated with First Class Honours in Mechatronic (Space) Engineering and Advanced Physics.
 
@@ -49,12 +49,8 @@ On a personal note, I enjoy tea, jazz music, cinema, and meeting people from aro
 </style>
 <swiper-container slides-per-view="1" loop="true" pagination="true" navigation="true" class="robot-carousel mt-3">
   <swiper-slide>
-    <img src="{{ 'assets/img/airec_lifting.jpg' | relative_url }}" alt="AIREC" class="img-fluid rounded z-depth-1" loading="eager">
-    <div class="slide-caption">Meet AIREC (AI Robot for Embrace and Care). This robot was developed under the Japanese Moonshot Program. In this photo, AIREC had just picked me up from the chair! </div>
-  </swiper-slide>
-  <swiper-slide>
-    <img src="{{ 'assets/img/valkyrie2.png' | relative_url }}" alt="Valkyrie" class="img-fluid rounded z-depth-1" loading="eager">
-    <div class="slide-caption">NASA's Valkyrie, built in 2015. She was on lease to researchers at Uni of Edinburgh for 10 years.</div>
+    <img src="{{ 'assets/img/airec_bedroom.jpg' | relative_url }}" alt="Elle Miller with AIREC" class="img-fluid rounded z-depth-1" loading="eager">
+    <div class="slide-caption">With AIREC in the replica bedroom where the real-world transfers were filmed. Waseda University, Tokyo, July 2026</div>
   </swiper-slide>
   <swiper-slide>
     <img src="{{ 'assets/img/edan2.jpeg' | relative_url }}" alt="EDAN" class="img-fluid rounded z-depth-1" loading="lazy">
