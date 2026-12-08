@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Into My Arms</title>
-    <meta name="description" content="The first fully autonomous bed-to-wheelchair transfer of a medical mannequin by a humanoid robot. Website coming soon.">
+    <meta name="description" content="The first fully autonomous bed-to-wheelchair transfer of a medical mannequin by a humanoid robot. Structured reinforcement learning for autonomous transport of objects and humans.">
     <meta property="og:title" content="Into My Arms">
-    <meta property="og:description" content="Structured reinforcement learning for autonomous transport of objects and humans. Website coming soon.">
+    <meta property="og:description" content="Structured reinforcement learning for autonomous transport of objects and humans.">
     <meta property="og:image" content="https://elle-miller.github.io/into_my_arms/static/videos/hero/hero_poster.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://elle-miller.github.io/into_my_arms/">
@@ -15,17 +15,65 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
             --ink: #1f1a17;
             --paper: #faf6ef;
+            --paper-2: #f2ebdf;
             --gold: #b8894a;
             --accent: #b4322b;
+            --sie: #8cc63f;
+            --igt: #5bc8e8;
+            --hop: #e58fc4;
         }
-        body { font-family: 'Inter', sans-serif; background: #0d0b0a; color: var(--ink); margin: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink); margin: 0; }
         .serif { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
         .max-page { max-width: 1180px; }
+        .stat-num { font-variant-numeric: tabular-nums; }
+        .eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .75rem; font-weight: 600; }
+        .accent { color: var(--accent); }
+        .gold { color: var(--gold); }
+        .bg-paper-2 { background: var(--paper-2); }
+        .media { position: relative; border-radius: 14px; overflow: hidden; background: #e9e2d5; box-shadow: 0 18px 40px -22px rgba(31,26,23,.45); }
+        .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .media.contain video, .media.contain img { object-fit: contain; background: #fff; }
+        .media .tag {
+            position: absolute; left: 12px; top: 12px; z-index: 1; padding: .25rem .6rem; border-radius: 999px;
+            font-size: .72rem; font-weight: 600; letter-spacing: .04em; background: rgba(31,26,23,.72); color: #fff; backdrop-filter: blur(4px);
+        }
+        .media .tag.ours { background: var(--accent); }
+        .is-missing { display: none !important; }
+        .idea { border-radius: 18px; padding: 1.75rem; background: #fff; border: 2px solid var(--c); }
+        .idea .chip { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-weight: 700; font-size: .8rem; background: color-mix(in srgb, var(--c) 30%, white); }
+        .step-btn { text-align: left; width: 100%; border-radius: 14px; padding: .9rem 1rem; border: 1px solid rgba(31,26,23,.1); background: rgba(255,255,255,.55); transition: all .2s; }
+        .step-btn:hover { background: #fff; }
+        .step-btn.is-active { background: #fff; border-color: var(--ink); box-shadow: 0 10px 24px -18px rgba(31,26,23,.6); }
+        .switch { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .5rem .15rem .2rem; border-radius: 999px; font-size: .7rem; font-weight: 700; background: #e7e2da; color: #8a8076; }
+        .switch::before { content: ""; width: .8rem; height: .8rem; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+        .switch.on { background: #6fcf6a; color: #0f3d12; flex-direction: row-reverse; padding: .15rem .2rem .15rem .5rem; }
+        .tab-btn { padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: .92rem; color: #6b5f55; transition: all .2s; }
+        .tab-btn:hover { color: var(--ink); }
+        .tab-btn.is-active { background: var(--ink); color: var(--paper); }
+        .seed-btn { width: 2.1rem; height: 2.1rem; border-radius: 999px; font-size: .82rem; font-weight: 600; border: 1px solid rgba(31,26,23,.2); color: #6b5f55; transition: all .2s; }
+        .seed-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        .pill-btn {
+            display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border-radius: 999px;
+            font-weight: 600; font-size: .9rem; transition: all .2s ease;
+        }
+        .pill-dark { background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+        .pill-dark:hover { background: var(--accent); }
+        pre.bibtex { white-space: pre; overflow-x: auto; }
+        sup { font-size: .65em; }
+        .cite a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+        .cite a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+        #references li:target { background: color-mix(in srgb, var(--gold) 18%, transparent); border-radius: 8px; outline: 2px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+
+        #nav { transition: background .35s ease, box-shadow .35s ease, color .35s ease; color: #fff; }
+        #nav.is-solid { background: rgba(250,246,239,.88); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(31,26,23,.08); color: var(--ink); }
 
         .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0d0b0a; }
         @media (max-width: 768px) { .hero { height: 100svh; } }
@@ -74,20 +122,23 @@
             100% { box-shadow: 0 0 0 0 rgba(184,137,74,0); }
         }
 
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+        .reveal.is-visible { opacity: 1; transform: none; }
+
         /* Music: fixed double-quaver toggle */
         #sound-toggle {
             position: fixed; z-index: 40; right: 1.25rem; bottom: 1.25rem;
             width: 3rem; height: 3rem; border-radius: 999px;
             display: inline-flex; align-items: center; justify-content: center;
-            background: rgba(255,255,255,.12); color: #fff;
+            background: rgba(31,26,23,.72); color: #fff;
             border: 1px solid rgba(255,255,255,.35);
             backdrop-filter: blur(8px);
             font-size: 1.35rem; line-height: 1;
             cursor: pointer; transition: background .2s ease, transform .2s ease, opacity .2s;
         }
-        #sound-toggle:hover { background: rgba(255,255,255,.24); }
+        #sound-toggle:hover { background: rgba(31,26,23,.9); }
         #sound-toggle.is-playing {
-            background: rgba(184,137,74,.35);
+            background: rgba(184,137,74,.55);
             border-color: rgba(184,137,74,.7);
             animation: notePulse 1.8s ease-in-out infinite;
         }
@@ -98,8 +149,9 @@
         }
 
         .visitors {
-            background: var(--paper);
+            background: var(--paper-2);
             padding: 2.5rem 1.25rem 3rem;
+            border-top: 1px solid rgba(31,26,23,.05);
         }
         .visitors-card {
             background: #fff;
@@ -118,20 +170,30 @@
             font-size: .95rem;
             line-height: 1.5;
         }
-        .visitors-card code {
-            font-size: .8rem;
-            background: #f2ebdf;
-            padding: .15rem .4rem;
-            border-radius: 4px;
-        }
 
         @media (prefers-reduced-motion: reduce) {
             .grain, .soon-pill .dot, #sound-toggle.is-playing { animation: none; }
-            .fade-in { opacity: 1; transform: none; animation: none; }
+            .fade-in, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
         }
     </style>
 </head>
 <body class="antialiased">
+
+<nav id="nav" class="fixed top-0 inset-x-0 z-50">
+    <div class="max-page mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <a href="#top" class="serif text-lg font-semibold tracking-tight">Into My Arms</a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium opacity-90">
+            <a href="#why" class="hover:opacity-70">Why</a>
+            <a href="#method" class="hover:opacity-70">Method</a>
+            <a href="#results" class="hover:opacity-70">Results</a>
+            <a href="#real" class="hover:opacity-70">Real world</a>
+            <a href="#references" class="hover:opacity-70">Refs</a>
+            <a href="#cite" class="hover:opacity-70">Cite</a>
+            <a href="#contact" class="hover:opacity-70">Contact</a>
+            <a href="https://elle-miller.github.io" class="hover:opacity-70"><i class="fas fa-house"></i></a>
+        </div>
+    </div>
+</nav>
 
 <header id="top" class="hero">
     <img class="hero-poster" src="./static/videos/hero/hero_poster.jpg" alt="">
@@ -152,18 +214,477 @@
             The first fully autonomous bed-to-wheelchair transfer of a medical mannequin by a humanoid robot.
         </p>
         <div class="mt-8 cta-row fade-in d3">
-            <span class="soon-pill"><span class="dot" aria-hidden="true"></span> Website coming soon</span>
             <a class="paper-pill" href="https://arxiv.org/abs/2611.29771" target="_blank" rel="noopener noreferrer">Paper</a>
+            <a class="paper-pill" href="#real">Watch the real robot</a>
         </div>
     </div>
 </header>
 
-<button id="sound-toggle" type="button" class="is-missing" aria-pressed="false" aria-label="Play Chopin nocturne" title="Chopin — Nocturne Op. 9 No. 2">
+<button id="sound-toggle" type="button" class="is-missing" aria-pressed="false" aria-label="Play Chopin nocturne" title="Chopin, Nocturne Op. 9 No. 2">
     <span aria-hidden="true">♬</span>
 </button>
 <audio id="theme-audio" loop preload="none">
     <source src="./static/audio/theme.mp3" type="audio/mpeg">
 </audio>
+
+<!-- ============================== AUTHORS + NUMBERS ============================== -->
+<section id="numbers" class="py-14 sm:py-20 border-b border-black/5">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="text-center reveal max-w-4xl mx-auto">
+            <p class="text-base sm:text-lg font-medium leading-relaxed">
+                <a href="https://elle-miller.github.io" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Elle Miller</a><sup>1*</sup>,
+                <a href="https://www.linkedin.com/in/reem-al-mheiri/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Reem Almheiri</a><sup>2,3</sup>,
+                <a href="https://www.linkedin.com/in/takuma-tsukakoshi-1034a2355" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Takuma Tsukakoshi</a><sup>2</sup>,
+                <a href="https://ben-sanati.github.io/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Ben Sanati</a><sup>1</sup>,
+                <a href="https://sites.google.com/view/tamonmiyakehomepage/home" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Tamon Miyake</a><sup>2</sup>,
+                <a href="https://www.linkedin.com/in/yushi-wang-258b82359/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Yushi Wang</a><sup>2</sup>,
+                <a href="https://sites.google.com/view/namikosaito/home" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Namiko Saito</a><sup>2,4</sup>,
+                <a href="https://www.sugano.mech.waseda.ac.jp/en/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Shigeki Sugano</a><sup>2</sup>,
+                <a href="https://ogata-lab.jp/member/ogata.html" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Tetsuya Ogata</a><sup>2</sup>,
+                <a href="https://contactrika.github.io/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Rika Antonova</a><sup>5</sup>,
+                <a href="https://homepages.inf.ed.ac.uk/omacaod/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Oisin Mac Aodha</a><sup>1</sup>
+                &amp; <a href="https://homepages.inf.ed.ac.uk/svijayak/" class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]">Sethu Vijayakumar</a><sup>1</sup>
+            </p>
+            <p class="text-sm text-stone-500 mt-3 leading-relaxed">
+                <sup>1</sup>University of Edinburgh &nbsp;&middot;&nbsp;
+                <sup>2</sup>Waseda University &nbsp;&middot;&nbsp;
+                <sup>3</sup>Technology Innovation Institute<br>
+                <sup>4</sup>Microsoft Research Asia &nbsp;&middot;&nbsp;
+                <sup>5</sup>University of Cambridge
+            </p>
+            <p class="text-xs text-stone-400 mt-2"><sup>*</sup>elle.miller@ed.ac.uk</p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 text-center">
+            <div class="reveal">
+                <div class="serif text-5xl sm:text-6xl font-light stat-num">35</div>
+                <div class="mt-2 text-sm text-stone-600 leading-snug">degrees of freedom, controlled<br>as one whole-body RL policy</div>
+            </div>
+            <div class="reveal">
+                <div class="serif text-5xl sm:text-6xl font-light stat-num">~60<span class="text-3xl"> min</span></div>
+                <div class="mt-2 text-sm text-stone-600 leading-snug">of training on<br>a single GPU</div>
+            </div>
+            <div class="reveal">
+                <div class="serif text-5xl sm:text-6xl font-light stat-num">11&ndash;33<span class="text-3xl"> kg</span></div>
+                <div class="mt-2 text-sm text-stone-600 leading-snug">and 115&ndash;180 cm tall people,<br>handled by one policy</div>
+            </div>
+            <div class="reveal">
+                <div class="serif text-5xl sm:text-6xl font-light stat-num">0</div>
+                <div class="mt-2 text-sm text-stone-600 leading-snug">demonstrations or<br>real-world data</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== WHY ============================== -->
+<section id="why" class="py-20 sm:py-28">
+    <div class="max-page mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal">
+            <p class="eyebrow accent">Why it matters</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">
+                By 2100, nearly a quarter of the world will be over 65.
+            </h2>
+            <div class="mt-6 space-y-4 text-lg text-stone-700 leading-relaxed">
+                <p>
+                    The ability to get in and out of bed is easy to take for granted.
+                    For people with limited mobility, an assisted bed-to-chair transfer can be what makes the rest of the day possible.
+                    They are also among the most physically hazardous tasks in caregiving, a continued source of injury for caregiving staff even when the risks are well known<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>.
+                </p>
+                <p>
+                    By 2100, nearly a quarter of the world will be over 65; in Japan, that share is projected to exceed 35%<sup class="cite"><a href="#ref-4">[4]</a></sup>.
+                    Meeting the rising need for care without losing sight of dignity and independence is one of the central challenges in care<sup class="cite"><a href="#ref-5">[5]</a></sup>.
+                </p>
+                <p>
+                    What if robots could help?
+                </p>
+            </div>
+        </div>
+        <figure class="lg:col-span-5 reveal">
+            <blockquote class="serif text-2xl sm:text-3xl font-light italic leading-snug border-l-2 pl-6" style="border-color: var(--gold)">
+                &ldquo;For the severely disabled, for whom miraculous medical breakthroughs don&rsquo;t seem feasible in our lifetimes,
+                robots are the best hope for significant independence.&rdquo;
+            </blockquote>
+            <figcaption class="mt-4 pl-6 text-sm text-stone-500">Henry Evans, pioneer of assistive robotics for disability through Robots for Humanity<sup class="cite"><a href="#ref-6">[6]</a></sup></figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="pb-20">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <details class="reveal group bg-white/70 rounded-2xl p-6 sm:p-8 shadow-sm border border-black/5">
+            <summary class="cursor-pointer list-none flex items-center justify-between">
+                <span class="serif text-2xl">Abstract</span>
+                <i class="fas fa-plus text-stone-400 transition-transform group-open:rotate-45"></i>
+            </summary>
+            <p class="mt-5 text-stone-700 leading-relaxed">
+                Whole-body humanoid manipulation remains bottlenecked by high-dimensional state-action spaces, contact-rich
+                environments, and long task horizons. This trilemma is a challenge that state-of-the-art reinforcement learning (RL)
+                methods are yet to resolve reliably. We address it with three contributions that add just enough structure to guide
+                exploration: Sparse Interaction Edges (SIE) for whole-body manipulation, Interaction Gated Transport (IGT) for
+                sustained transport over long horizons, and a Hinted Object Path (HOP) that resolves collision and search complexity
+                bottlenecks. Across all three, the policy remains free to discover its own manipulation strategy. The method
+                generalises from rigid object to human transport. As a flagship demonstration, we show, to our knowledge, the first
+                bed-to-wheelchair transfer of a medical mannequin by a humanoid robot completed with no human intervention during
+                execution. In the domain of human transfer, we show that a single policy can adapt across substantial variations in
+                body mass, size, and random force perturbations, all while training on a single GPU in under an hour. Our approach
+                offers a pathway to fully RL-driven humanoid manipulation, enabling assistive robots that can help humans.
+            </p>
+        </details>
+    </div>
+</section>
+
+<!-- ============================== CHALLENGE ============================== -->
+<section class="py-20 sm:py-28 bg-[#1f1a17] text-[#faf6ef]">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow gold">The challenge</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">A trilemma for reinforcement learning</h2>
+            <p class="mt-5 text-lg text-white/70 leading-relaxed">
+                Reinforcement learning can sometimes handle one or two of these problems in isolation. Bed-to-wheelchair transfer
+                has all three at once.
+            </p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+            <div class="reveal rounded-2xl p-7 bg-white/5 border border-white/10">
+                <div class="serif text-3xl gold">01</div>
+                <h3 class="mt-3 text-xl font-semibold">High-dimensional</h3>
+                <p class="mt-2 text-white/70 leading-relaxed">A 35-DoF humanoid must also control a 15-DoF articulated human. Every extra degree of freedom expands the search space and the exploration burden.</p>
+            </div>
+            <div class="reveal rounded-2xl p-7 bg-white/5 border border-white/10">
+                <div class="serif text-3xl gold">02</div>
+                <h3 class="mt-3 text-xl font-semibold">Contact-rich</h3>
+                <p class="mt-2 text-white/70 leading-relaxed">The robot must squeeze between the person and the bed, carry them to the wheelchair, then insert them into a compact seat without tipping over. Random exploration mostly produces collisions.</p>
+            </div>
+            <div class="reveal rounded-2xl p-7 bg-white/5 border border-white/10">
+                <div class="serif text-3xl gold">03</div>
+                <h3 class="mt-3 text-xl font-semibold">Long-horizon</h3>
+                <p class="mt-2 text-white/70 leading-relaxed">Lift, carry and place: hundreds of control steps of distinct, non-repeating skills, unlike cyclic tasks such as walking or in-hand rotation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section id="method" class="py-20 sm:py-28 border-t border-black/5">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow accent">Method</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Just enough structure</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                We propose three generalisable ideas to guide learning in whole-body, contact-rich, long-horizon manipulation: Sparse Interaction Edges (SIE), Interaction Gated Transport (IGT), and Hinted Object Path (HOP). These can be integrated into the MDP&rsquo;s observation and reward without changing the RL algorithm or training process.
+            </p>
+        </div>
+
+        <div class="mt-12 reveal">
+            <div class="media contain p-3 sm:p-5">
+                <img loading="lazy" src="./static/images/figs/method.png" alt="Structured reinforcement learning for object transport: Sparse Interaction Edges, Interaction Gated Transport, and Hinted Object Path">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== ABLATION ============================== -->
+<section id="ablation" class="py-20 sm:py-28 bg-paper-2">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow accent">One idea at a time</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Watch each piece click into place</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                Starting from the ablated RL baseline in the <em>Ball</em> environment, switch on SIE, then IGT, then HOP to see the direct effect of each idea on the behaviour.
+            </p>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start reveal" data-stepper>
+            <div class="lg:col-span-4 space-y-3" data-steps></div>
+            <div class="lg:col-span-8">
+                <div class="media aspect-video"><span class="tag" data-step-tag></span><video data-step-video muted loop playsinline preload="none"></video></div>
+                <p class="mt-4 text-stone-700 leading-relaxed" data-step-caption></p>
+            </div>
+        </div>
+
+        <details class="mt-12 reveal group">
+            <summary class="cursor-pointer list-none inline-flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-stone-900">
+                <i class="fas fa-plus transition-transform group-open:rotate-45"></i> Show the paper figure
+            </summary>
+            <div class="mt-5 media contain p-3 max-w-3xl">
+                <img loading="lazy" src="./static/images/figs/ball_ablation.png" alt="Method ablation on the Ball environment">
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section id="results" class="py-20 sm:py-28">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow accent">Results</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Consistent strategies, seed after seed</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                Our ablated RL baseline mirrors common design choices from recent whole-body work: joints and end-effector relations in the observation, SIE restricted to the two hands, and a standard object-to-goal distance reward in place of HOP gated by IGT. Without that structure, the unconstrained objective permits a different strategy in almost every seed: pushing, throwing, lifting by a single limb, or launching the person over an obstacle. With SIE, IGT, and HOP, one coherent carry-and-place strategy appears across seeds.
+            </p>
+        </div>
+
+        <div class="mt-10 reveal" data-compare>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="inline-flex bg-white/70 rounded-full p-1 border border-black/5" role="tablist">
+                    <button class="tab-btn is-active" data-env="ball" role="tab">Ball</button>
+                    <button class="tab-btn" data-env="human_near" role="tab">Human &middot; near</button>
+                    <button class="tab-btn" data-env="human_far" role="tab">Human &middot; far</button>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-stone-500">
+                    <span class="mr-1">Seed</span>
+                    <button class="seed-btn is-active" data-seed="1">1</button>
+                    <button class="seed-btn" data-seed="2">2</button>
+                    <button class="seed-btn" data-seed="3">3</button>
+                    <button class="seed-btn" data-seed="4">4</button>
+                    <button class="seed-btn" data-seed="5">5</button>
+                </div>
+            </div>
+            <p class="mt-4 text-stone-600 max-w-3xl" data-env-caption></p>
+            <div class="mt-6 grid md:grid-cols-2 gap-6" data-sync>
+                <figure>
+                    <div class="media aspect-video"><span class="tag">RL baseline</span><video data-lazy data-role="rl_baseline" muted loop playsinline preload="none"></video></div>
+                    <figcaption class="mt-3 text-sm text-stone-600 min-h-[1.25rem]" data-seed-note="rl_baseline"></figcaption>
+                </figure>
+                <figure>
+                    <div class="media aspect-video"><span class="tag ours">Ours</span><video data-lazy data-role="our_method" muted loop playsinline preload="none"></video></div>
+                    <figcaption class="mt-3 text-sm text-stone-600 min-h-[1.25rem]" data-seed-note="our_method"></figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <details class="mt-12 reveal group">
+            <summary class="cursor-pointer list-none inline-flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-stone-900">
+                <i class="fas fa-plus transition-transform group-open:rotate-45"></i> Show the paper figure
+            </summary>
+            <div class="mt-5 media contain p-3 sm:p-5">
+                <img loading="lazy" src="./static/images/figs/returns.png" alt="Mean evaluation returns and characteristic strategies across five seeds">
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- ============================== GENERALISATION ============================== -->
+<section id="generalise" class="py-20 sm:py-28 bg-paper-2">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow accent">Generalisation</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">One policy, many people</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                Any caregiving system must work for the population it serves, not one body type. Without any extra training, a
+                single policy transfers people from 115 to 180&nbsp;cm and 11 to 33&nbsp;kg.
+            </p>
+        </div>
+
+        <div class="mt-10 reveal" data-tabs>
+            <div class="inline-flex bg-white/70 rounded-full p-1 border border-black/5" role="tablist">
+                <button class="tab-btn is-active" data-tab="mass" role="tab">Mass</button>
+                <button class="tab-btn" data-tab="size" role="tab">Height</button>
+            </div>
+
+            <div class="mt-8" data-panel="mass">
+                <div class="grid md:grid-cols-[1fr_1fr_auto] gap-6 items-stretch">
+                    <div class="media aspect-video"><span class="tag">All masses overlaid</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/mass/all.mp4"></video></div>
+                    <div class="media aspect-video"><span class="tag">One rollout at a time</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/mass/single.mp4"></video></div>
+                    <img src="./static/images/mass_colorbar.png" alt="Human mass colour scale, 11 to 33 kg" class="hidden md:block h-full max-h-[260px] w-auto object-contain self-center">
+                </div>
+                <p class="mt-4 text-stone-600 max-w-3xl">Across 1,000 rollouts, the policy guides the person along a common path regardless of mass.</p>
+            </div>
+
+            <div class="mt-8 hidden" data-panel="size">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <figure>
+                        <div class="media aspect-video"><span class="tag">115 cm &middot; 3.8 ft</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/size/little.mp4?v=2"></video></div>
+                    </figure>
+                    <figure>
+                        <div class="media aspect-video"><span class="tag">178 cm &middot; 5.8 ft</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/size/big.mp4?v=2"></video></div>
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <details class="mt-12 reveal group">
+            <summary class="cursor-pointer list-none inline-flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-stone-900">
+                <i class="fas fa-plus transition-transform group-open:rotate-45"></i> Show the paper figure
+            </summary>
+            <div class="mt-5 media contain p-3 sm:p-5">
+                <img loading="lazy" src="./static/images/figs/generalise.png" alt="Generalisation across human mass and size, reaction to perturbations, and directions toward safe deployment">
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- ============================== REAL WORLD ============================== -->
+<section id="real" class="py-20 sm:py-28 bg-[#1f1a17] text-[#faf6ef]">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow gold">Real world</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">From simulation to a real bedroom</h2>
+            <p class="mt-5 text-lg text-white/70 leading-relaxed">
+                In a replica bedroom with an adjustable hospital bed and a standard wheelchair, AIREC lifts a 155&nbsp;cm, 15&nbsp;kg
+                medical training mannequin, carries it, places it in the chair and disengages. Two wheelchair placements, facing
+                the head and the foot of the bed, each need a 90&deg; turn and a different lifting strategy.
+            </p>
+        </div>
+
+        <figure class="mt-12 reveal">
+            <div class="media aspect-video"><span class="tag">Simulation &nbsp;|&nbsp; Real robot</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/real/sim_vs_real.mp4"></video></div>
+            <figcaption class="mt-3 text-sm text-white/55">The simulated rollout and its replay on the real robot, side by side, for both wheelchair placements.</figcaption>
+        </figure>
+
+        <div class="mt-12 grid md:grid-cols-2 gap-6" data-real-videos>
+            <figure class="reveal">
+                <div class="media aspect-video"><span class="tag ours">Facing away from the bed</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/real/facing_away.mp4?v=4"></video></div>
+            </figure>
+            <figure class="reveal">
+                <div class="media aspect-video"><span class="tag ours">Facing the bed</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/real/facing_bed.mp4?v=3"></video></div>
+            </figure>
+        </div>
+
+        <figure class="mt-12 reveal">
+            <div class="media contain p-3 bg-white">
+                <img loading="lazy" src="./static/images/figs/hero.png" alt="AIREC autonomously lifts a medical mannequin into a wheelchair, with simulation insets">
+            </div>
+            <figcaption class="mt-3 text-sm text-white/55">Top: into a wheelchair facing away from the bed. Bottom: a different strategy for a wheelchair facing the bed, with the simulated rollout inset.</figcaption>
+        </figure>
+
+    </div>
+</section>
+
+<!-- ============================== LOOKING AHEAD ============================== -->
+<section id="ahead" class="py-20 sm:py-28">
+    <div class="max-page mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+            <p class="eyebrow accent">Looking ahead</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Before a real person</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">Two barriers remain between a mannequin and a human: strength and safety.</p>
+        </div>
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+            <div class="reveal rounded-2xl p-7 bg-white/70 border border-black/5">
+                <div class="serif text-4xl font-light">375 <span class="text-xl">Nm</span></div>
+                <p class="mt-3 text-stone-700 leading-relaxed">needed per shoulder to hold a 50&nbsp;kg person at half a metre. AIREC is rated for 220&nbsp;Nm. Stronger motors exist, so no physical law stands in the way.</p>
+            </div>
+            <div class="reveal rounded-2xl p-7 bg-white/70 border border-black/5">
+                <div class="text-3xl accent"><i class="fas fa-shield-halved"></i></div>
+                <p class="mt-3 text-stone-700 leading-relaxed">A neural-network policy carries no safety guarantee. Certifiably robust neural control, and compliant, force-limited whole-body control, are promising paths.</p>
+            </div>
+            <div class="reveal rounded-2xl p-7 bg-white/70 border border-black/5">
+                <div class="text-3xl accent"><i class="fas fa-fingerprint"></i></div>
+                <p class="mt-3 text-stone-700 leading-relaxed">Whole-body tactile sensing to keep contact safe and comfortable.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== WHY RL ============================== -->
+<section id="why-rl" class="py-20 sm:py-28">
+    <div class="max-page mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 reveal">
+            <p class="eyebrow accent">Why RL?</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Free to use a different body</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                Copying a human caregiver&rsquo;s technique inherits a strategy that is constrained by human biology.
+            </p>
+            <p class="mt-4 text-lg text-stone-700 leading-relaxed">
+                In contrast, a robotic agent trained via reinforcement learning in simulation is free to exploit an embodiment that differs markedly from our own.
+            </p>
+            <p class="mt-4 text-stone-700 leading-relaxed">
+                We tried teleoperating AIREC with a high-fidelity robotic puppet anyway; an expert still could not lift the mannequin robustly, as it slipped under its own weight faster than they could react.
+            </p>
+        </div>
+        <figure class="lg:col-span-7 reveal">
+            <div class="media aspect-video"><span class="tag">Expert teleoperation</span><video data-lazy muted loop playsinline preload="none" src="./static/videos/real/teleop.mp4"></video></div>
+        </figure>
+    </div>
+</section>
+
+
+<!-- ============================== REFERENCES ============================== -->
+<section id="references" class="py-16 sm:py-20 border-t border-black/5">
+    <div class="max-page mx-auto px-5 sm:px-8 reveal">
+        <p class="eyebrow accent">References</p>
+        <h2 class="serif text-3xl sm:text-4xl font-light mt-3">Cited on this page</h2>
+        <ol class="mt-8 space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed list-decimal list-inside marker:text-stone-400 marker:font-medium">
+            <li id="ref-1">
+                A. M. Khamaj, A. M. Ali &amp; M. M. Alam. Investigating factors affecting musculoskeletal disorders: Predictive models for identifying caregivers at risk.
+                <em>Work</em> 72(4), 1311&ndash;1320, 2022.
+            </li>
+            <li id="ref-2">
+                J. J. Banks, J. Zhou, C. O. Riehle &amp; N. E. Wiggermann. Biomechanical stresses on healthcare workers during manual patient bed-to-chair transfers.
+                <em>International Journal of Industrial Ergonomics</em> 101, 103584, 2024.
+                <a class="underline underline-offset-2 hover:text-stone-900" href="https://doi.org/10.1016/j.ergon.2024.103584">doi:10.1016/j.ergon.2024.103584</a>.
+            </li>
+            <li id="ref-3">
+                N. L. Noble &amp; N. L. Sweeney. Barriers to the Use of Assistive Devices in Patient Handling.
+                <em>Workplace Health and Safety</em> 66(1), 41&ndash;48, 2018.
+                <a class="underline underline-offset-2 hover:text-stone-900" href="https://doi.org/10.1177/2165079917697216">doi:10.1177/2165079917697216</a>.
+            </li>
+            <li id="ref-4">
+                H. Ritchie &amp; M. Roser. Age Structure.
+                <em>Our World in Data</em>, 2019.
+                <a class="underline underline-offset-2 hover:text-stone-900" href="https://ourworldindata.org/age-structure">ourworldindata.org/age-structure</a>.
+            </li>
+            <li id="ref-5">
+                J. Vogel et al. An Ecosystem for Heterogeneous Robotic Assistants in Caregiving: Core Functionalities and Use Cases.
+                <em>IEEE Robotics and Automation Magazine</em> 28(3), 12&ndash;28, 2021.
+                <a class="underline underline-offset-2 hover:text-stone-900" href="https://doi.org/10.1109/MRA.2020.3032142">doi:10.1109/MRA.2020.3032142</a>.
+            </li>
+            <li id="ref-6">
+                E. Ackerman. This Robot Could Be the Key to Empowering People With Disabilities.
+                <em>IEEE Spectrum</em>, 2023.
+                <a class="underline underline-offset-2 hover:text-stone-900" href="https://spectrum.ieee.org/stretch-assistive-robot">spectrum.ieee.org/stretch-assistive-robot</a>.
+            </li>
+        </ol>
+    </div>
+</section>
+
+
+<!-- ============================== CITE ============================== -->
+<section id="cite" class="py-20 sm:py-24">
+    <div class="max-page mx-auto px-5 sm:px-8 reveal">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+            <h2 class="serif text-3xl sm:text-4xl font-light">Cite</h2>
+            <button id="copy-bib" class="pill-btn pill-dark text-sm" type="button"><i class="far fa-copy"></i> Copy</button>
+        </div>
+        <pre id="bibtex" class="bibtex mt-6 p-6 rounded-xl bg-white/80 border border-black/5 text-sm leading-relaxed">@misc{miller2026armsstructuredreinforcementlearning,
+  title  = {Into My Arms: Structured reinforcement learning for autonomous transport of objects and humans},
+  author = {Elle Miller and Reem Almheiri and Takuma Tsukakoshi and Ben Sanati and Tamon Miyake and
+            Yushi Wang and Namiko Saito and Shigeki Sugano and Tetsuya Ogata and Rika Antonova and
+            Oisin Mac Aodha and Sethu Vijayakumar},
+  year   = {2026},
+  eprint = {2611.29771},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.29771}
+}</pre>
+    </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact" class="py-20 sm:py-28 bg-paper-2 border-t border-black/5">
+    <div class="max-page mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 reveal">
+            <p class="eyebrow accent">Contact</p>
+            <h2 class="serif text-4xl sm:text-5xl font-light leading-tight mt-4">Interested in assistive robots?</h2>
+            <p class="mt-5 text-lg text-stone-700 leading-relaxed">
+                We would love to hear from researchers, clinicians, caregivers, and anyone building toward safer physical assistance.
+                Questions about the paper, collaboration ideas, or a note with your thoughts are all welcome.
+            </p>
+            <p class="mt-4 text-lg text-stone-700 leading-relaxed">
+                Write to
+                <a class="underline decoration-[var(--gold)] decoration-2 underline-offset-4 hover:text-[var(--accent)]" href="mailto:elle.miller@ed.ac.uk">elle.miller@ed.ac.uk</a>.
+            </p>
+        </div>
+        <figure class="lg:col-span-7 reveal">
+            <div class="media contain">
+                <img loading="lazy" src="./static/images/contact.jpg" alt="Elle Miller with AIREC and a medical mannequin in a wheelchair">
+            </div>
+            <figcaption class="mt-3 text-sm text-stone-500">With AIREC in the replica bedroom where the real-world transfers were filmed. Waseda University, Tokyo, July 2026</figcaption>
+        </figure>
+    </div>
+</section>
 
 <section class="visitors" aria-label="Visitor map">
     <div class="visitors-card" id="visitor-map">
@@ -172,13 +693,249 @@
     </div>
 </section>
 
+<footer class="py-10 text-center text-sm text-stone-500">
+    <p>Music: Chopin, <em>Nocturne Op.&nbsp;9 No.&nbsp;2</em> (perf. Frank Levy via <a href="https://musopen.org/music/108-nocturnes-op-9/" class="underline underline-offset-2 hover:text-stone-800">Musopen</a>), public domain.</p>
+</footer>
+
 <script>
+    (function setupNav() {
+        const nav = document.getElementById("nav");
+        const hero = document.getElementById("top");
+        if (!nav || !hero) return;
+        new IntersectionObserver(([entry]) => {
+            nav.classList.toggle("is-solid", !entry.isIntersecting);
+        }, { rootMargin: "-64px 0px 0px 0px" }).observe(hero);
+    })();
+
     const video = document.getElementById("hero-video");
     const poster = document.querySelector(".hero-poster");
     if (video) {
         video.addEventListener("loadeddata", () => { if (poster) poster.style.opacity = "0"; });
         video.addEventListener("playing", () => { if (poster) poster.style.display = "none"; });
     }
+
+    const ABLATION_STEPS = [
+        {
+            title: "RL baseline", on: [], tag: "Baseline",
+            src: "./static/videos/ball/rl_baseline/seed_1.mp4",
+            caption: "The agent only sees its hands, so it uses one hand to push the ball towards the goal and never lifts it.",
+        },
+        {
+            title: "+ Sparse Interaction Edges", on: ["SIE"], tag: "SIE",
+            src: "./static/videos/ablation/wb_no_gate.mp4",
+            caption: "Seeing and rewarding whole-body interaction edges, the agent encircles the ball with both arms and lifts it, but then throws it, landing beside the box.",
+        },
+        {
+            title: "+ Interaction Gated Transport", on: ["SIE", "IGT"], tag: "SIE + IGT",
+            src: "./static/videos/ablation/wb_gate.mp4",
+            caption: "With transport gated on staying close, the agent keeps hold and carries the ball, but the direct route ends against the side of the box.",
+        },
+        {
+            title: "+ Hinted Object Path", on: ["SIE", "IGT", "HOP"], tag: "Our method", ours: true,
+            src: "./static/videos/ball/our_method/seed_1.mp4",
+            caption: "The hinted path redirects the gradient up and over the wall: the ball goes inside the box.",
+        },
+        {
+            title: "+ Random shoves", on: ["SIE", "IGT", "HOP"], tag: "Ours + perturbation", ours: true, extra: "300\u2013500 N",
+            src: "./static/videos/forces/ball.mp4",
+            caption: "Trained with random 300\u2013500 N forces on the ball, the agent switches to a more secure, asymmetric grasp.",
+        },
+    ];
+
+    const ENV_CAPTIONS = {
+        ball: "Carry a 50 cm ball (2.5\u20137.5 kg) from a table into a raised box over 2.5 m away.",
+        human_near: "Transfer a 155 cm articulated human (11\u201333 kg) from a bed into a nearby wheelchair.",
+        human_far: "The same transfer over a longer distance, with an obstacle in the way.",
+    };
+
+    const SEED_NOTES = {
+        ball: {
+            rl_baseline: { all: "Pushes the ball with one hand towards the goal. Never lifts it, in any seed." },
+            our_method: { all: "Lifts with both arms, carries the ball up and over the box wall, and places it inside." },
+        },
+        human_near: {
+            rl_baseline: { all: "A different strategy every seed: throwing, dropping into the other hand, or lifting by one thigh or the head." },
+            our_method: {
+                all: "Lifts the same way in every seed, arms supporting the back and thighs.",
+                2: "Same strategy, with one small variation: the right hand wraps the left thigh rather than the calf.",
+            },
+        },
+        human_far: {
+            rl_baseline: {
+                1: "Carries the human upside-down by the ankles.",
+                2: "Launches the human into the air.",
+                3: "Gets stuck at the obstacle, then flips the human 360\u00b0.",
+                4: "Launches the human overhead and behind.",
+                5: "The only baseline seed that succeeds.",
+            },
+            our_method: { all: "Carries the human around the obstacle in every seed." },
+        },
+    };
+
+    function posterFor(src) {
+        return src.replace("/static/videos/", "/static/posters/").replace(/\.mp4$/, ".jpg");
+    }
+
+    function hideOnError(videoEl) {
+        const slot = videoEl.closest("figure") || videoEl.closest(".media") || videoEl;
+        videoEl.addEventListener("error", () => slot.classList.add("is-missing"));
+    }
+
+    const lazyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target: v, isIntersecting }) => {
+            if (isIntersecting) {
+                if (v.dataset.lazy !== "loaded" && v.getAttribute("src")) {
+                    v.preload = "auto";
+                    v.load();
+                    v.dataset.lazy = "loaded";
+                }
+                v.play().catch(() => {});
+            } else {
+                v.pause();
+            }
+        });
+    }, { rootMargin: "200px 0px", threshold: 0.15 });
+
+    function watchVideo(videoEl) {
+        hideOnError(videoEl);
+        const src = videoEl.getAttribute("src");
+        if (src && !videoEl.poster) videoEl.poster = posterFor(src);
+        lazyObserver.observe(videoEl);
+    }
+
+    function bindSync(group) {
+        const videos = Array.from(group.querySelectorAll("video"));
+        if (videos.length < 2) return;
+        const leader = videos[0];
+        leader.addEventListener("timeupdate", () => {
+            videos.slice(1).forEach((v) => {
+                if (v.readyState >= 2 && Math.abs(v.currentTime - leader.currentTime) > 0.2) {
+                    v.currentTime = leader.currentTime;
+                }
+            });
+        });
+    }
+
+    function seedNote(env, role, seed) {
+        const notes = SEED_NOTES[env][role];
+        return notes[seed] || notes.all || "";
+    }
+
+    function setupCompare(root) {
+        const videos = root.querySelectorAll("video[data-role]");
+        const caption = root.querySelector("[data-env-caption]");
+        let env = "ball";
+        let seed = 1;
+        const render = (reload) => {
+            videos.forEach((v) => {
+                v.closest("figure").classList.remove("is-missing");
+                v.src = `./static/videos/${env}/${v.dataset.role}/seed_${seed}.mp4`;
+                v.poster = posterFor(v.src);
+                if (reload) {
+                    v.dataset.lazy = "loaded";
+                    v.load();
+                    v.play().catch(() => {});
+                }
+            });
+            caption.textContent = ENV_CAPTIONS[env];
+            root.querySelectorAll("[data-seed-note]").forEach((el) => {
+                el.textContent = seedNote(env, el.dataset.seedNote, seed);
+            });
+            root.querySelectorAll("[data-env]").forEach((b) => b.classList.toggle("is-active", b.dataset.env === env));
+            root.querySelectorAll("[data-seed]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.seed) === seed));
+        };
+        root.querySelectorAll("[data-env]").forEach((b) => b.addEventListener("click", () => { env = b.dataset.env; render(true); }));
+        root.querySelectorAll("[data-seed]").forEach((b) => b.addEventListener("click", () => { seed = Number(b.dataset.seed); render(true); }));
+        render(false);
+        videos.forEach(watchVideo);
+        root.querySelectorAll("[data-sync]").forEach(bindSync);
+    }
+
+    function setupStepper(root) {
+        const list = root.querySelector("[data-steps]");
+        const stepVideo = root.querySelector("[data-step-video]");
+        const tag = root.querySelector("[data-step-tag]");
+        const caption = root.querySelector("[data-step-caption]");
+        const switches = (on) => ["SIE", "IGT", "HOP"].map((k) =>
+            `<span class="switch ${on.includes(k) ? "on" : ""}">${k}</span>`
+        ).join("");
+        list.innerHTML = ABLATION_STEPS.map((s, i) => `
+            <button type="button" class="step-btn" data-step="${i}">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="font-semibold">${s.title}</span>
+                    <span class="text-xs text-stone-400">${i + 1}/${ABLATION_STEPS.length}</span>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">${switches(s.on)}${s.extra ? `<span class="switch on" style="background:#f3b4ae;color:#5c1410">${s.extra}</span>` : ""}</div>
+            </button>`).join("");
+        const show = (i, reload) => {
+            const s = ABLATION_STEPS[i];
+            list.querySelectorAll("[data-step]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.step) === i));
+            stepVideo.src = s.src;
+            stepVideo.poster = posterFor(stepVideo.src);
+            tag.textContent = s.tag;
+            tag.classList.toggle("ours", !!s.ours);
+            caption.textContent = s.caption;
+            if (reload) {
+                stepVideo.dataset.lazy = "loaded";
+                stepVideo.load();
+                stepVideo.play().catch(() => {});
+            }
+        };
+        list.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.step), true)));
+        show(0, false);
+        stepVideo.dataset.lazy = "";
+        lazyObserver.observe(stepVideo);
+    }
+
+    function setupTabs(root) {
+        const buttons = root.querySelectorAll("[data-tab]");
+        const panels = root.querySelectorAll("[data-panel]");
+        buttons.forEach((b) => b.addEventListener("click", () => {
+            buttons.forEach((x) => x.classList.toggle("is-active", x === b));
+            panels.forEach((p) => {
+                const show = p.dataset.panel === b.dataset.tab;
+                p.classList.toggle("hidden", !show);
+                p.querySelectorAll("video").forEach((v) => show ? v.play().catch(() => {}) : v.pause());
+            });
+        }));
+    }
+
+    function setupCopy() {
+        const btn = document.getElementById("copy-bib");
+        const pre = document.getElementById("bibtex");
+        if (!btn || !pre) return;
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(pre.textContent);
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                setTimeout(() => { btn.innerHTML = '<i class="far fa-copy"></i> Copy'; }, 1600);
+            } catch (e) {}
+        });
+    }
+
+    document.querySelectorAll("[data-stepper]").forEach(setupStepper);
+    document.querySelectorAll("[data-compare]").forEach(setupCompare);
+    document.querySelectorAll("[data-tabs]").forEach(setupTabs);
+    document.querySelectorAll("video[data-lazy]").forEach(watchVideo);
+    setupCopy();
+
+    (function setupReveal() {
+        const els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+        if (!("IntersectionObserver" in window)) {
+            els.forEach((el) => el.classList.add("is-visible"));
+            return;
+        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach((el) => io.observe(el));
+    })();
 
     (function setupMusic() {
         const btn = document.getElementById("sound-toggle");
